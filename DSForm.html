@@ -1,5 +1,3 @@
-                <div id="projectsContainer">
-                    <div class="project-form">
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -390,7 +388,7 @@
                 
                 <div id="projectsContainer">
                     <div class="project-form">
-                        <h3 style="margin-bottom: 25px; color: #2c3e50; border-bottom: 2px solid #ff9800; padding-bottom: 10px;">Project 1</h3>
+                        <h3 style="margin-bottom: 25px; color: #2c3e50; border-bottom: 2px solid #D4AF37; padding-bottom: 10px;">Project 1</h3>
                         
                         <div class="project-field">
                             <label>Project Title:</label>
@@ -622,7 +620,7 @@
                 <div class="skill-description">${skill.description}</div>
                 <div class="rating-container">
                     <span class="rating-label">Rating:</span>
-                    <div class="rating-stars" data-rating="0">
+                    <div class="rating-stars" data-rating="0" data-skill-id="${type}_${index}">
                         ${[1,2,3,4,5].map(num => `<span class="star" data-value="${num}">★</span>`).join('')}
                     </div>
                     <span class="rating-display">0/5</span>
@@ -667,6 +665,8 @@
         function addProject() {
             projectCount++;
             const projectsContainer = document.getElementById('projectsContainer');
+            const addButton = document.querySelector('.add-project-btn');
+            
             const projectDiv = document.createElement('div');
             projectDiv.className = 'project-form';
             projectDiv.innerHTML = `
@@ -714,7 +714,9 @@
                 
                 <button style="background: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; float: right; margin-top: 15px;" onclick="this.parentElement.remove(); updateProgress();">Remove Project</button>
             `;
-            projectsContainer.appendChild(projectDiv);
+            
+            // Insert before the add button instead of appending at the end
+            projectsContainer.insertBefore(projectDiv, addButton);
             updateProgress();
         }
 
@@ -747,9 +749,9 @@
                 pythonChallenges: {}
             };
 
-            // Collect skills ratings and examples
+            // Collect skills ratings and examples - FIXED
             skills.forEach((skill, index) => {
-                const ratingElement = document.querySelector(`[data-rating]`);
+                const ratingElement = document.querySelector(`[data-skill-id="skill_${index}"]`);
                 const exampleElement = document.querySelector(`[data-skill="skill_${index}"]`);
                 if (ratingElement && exampleElement) {
                     data.skills[skill.title] = {
@@ -759,17 +761,19 @@
                 }
             });
 
-            // Collect Python skills
+            // Collect Python skills - FIXED
             pythonSkills.forEach((skill, index) => {
+                const ratingElement = document.querySelector(`[data-skill-id="python_${index}"]`);
                 const exampleElement = document.querySelector(`[data-skill="python_${index}"]`);
-                if (exampleElement) {
+                if (ratingElement && exampleElement) {
                     data.pythonSkills[skill.title] = {
+                        rating: parseInt(ratingElement.dataset.rating) || 0,
                         examples: exampleElement.value
                     };
                 }
             });
 
-            // Collect projects
+            // Collect projects - FIXED to only include non-empty projects
             const projectForms = document.querySelectorAll('.project-form');
             projectForms.forEach(form => {
                 const inputs = form.querySelectorAll('input, textarea');
@@ -784,7 +788,12 @@
                         solutionProcess: inputs[6]?.value || '',
                         quantifiableOutcomes: inputs[7]?.value || ''
                     };
-                    data.projects.push(project);
+                    
+                    // Only add project if at least one field is filled
+                    const hasContent = Object.values(project).some(value => value.trim() !== '');
+                    if (hasContent) {
+                        data.projects.push(project);
+                    }
                 }
             });
 
@@ -795,9 +804,19 @@
             });
 
             // Collect interview concerns
-            const concernsTextarea = document.querySelector('.section:last-of-type textarea');
+            const concernsTextarea = document.querySelector('.section-5 textarea');
             if (concernsTextarea) {
                 data.interviewConcerns = concernsTextarea.value;
+            }
+
+            // Collect Python challenges
+            const pythonChallenges = document.querySelectorAll('.section-2 .code-input, .section-2 .example-input');
+            if (pythonChallenges.length >= 3) {
+                data.pythonChallenges = {
+                    challenge1: pythonChallenges[0]?.value || '',
+                    challenge2: pythonChallenges[1]?.value || '',
+                    challenge3: pythonChallenges[2]?.value || ''
+                };
             }
 
             return data;
@@ -810,6 +829,13 @@
             
             output += `=== SKILLS ASSESSMENT ===\n`;
             Object.entries(data.skills).forEach(([skill, details]) => {
+                output += `${skill}: ${details.rating}/5\n`;
+                if (details.examples) output += `Examples: ${details.examples}\n`;
+                output += `\n`;
+            });
+
+            output += `\n=== PYTHON SKILLS ===\n`;
+            Object.entries(data.pythonSkills).forEach(([skill, details]) => {
                 output += `${skill}: ${details.rating}/5\n`;
                 if (details.examples) output += `Examples: ${details.examples}\n`;
                 output += `\n`;
@@ -829,6 +855,13 @@
 
             output += `\n\n=== INTERVIEW CONCERNS ===\n`;
             output += data.interviewConcerns;
+
+            output += `\n\n=== PYTHON CHALLENGES ===\n`;
+            if (data.pythonChallenges) {
+                output += `Challenge 1: ${data.pythonChallenges.challenge1}\n`;
+                output += `Challenge 2: ${data.pythonChallenges.challenge2}\n`;
+                output += `Challenge 3: ${data.pythonChallenges.challenge3}\n`;
+            }
 
             // Download as text file
             const blob = new Blob([output], { type: 'text/plain' });
@@ -880,12 +913,31 @@
                 try {
                     const data = JSON.parse(atob(sharedData));
                     
-                    // Populate skills data
+                    // Populate skills data - FIXED
                     Object.entries(data.skills || {}).forEach(([skillName, details]) => {
                         const skillIndex = skills.findIndex(s => s.title === skillName);
                         if (skillIndex !== -1) {
-                            const ratingElement = document.querySelector(`[data-skill="skill_${skillIndex}"]`).parentElement.querySelector('[data-rating]');
+                            const ratingElement = document.querySelector(`[data-skill-id="skill_${skillIndex}"]`);
                             const exampleElement = document.querySelector(`[data-skill="skill_${skillIndex}"]`);
+                            if (ratingElement && details.rating) {
+                                ratingElement.dataset.rating = details.rating;
+                                const stars = ratingElement.querySelectorAll('.star');
+                                const display = ratingElement.parentElement.querySelector('.rating-display');
+                                updateStars(stars, details.rating);
+                                display.textContent = `${details.rating}/5`;
+                            }
+                            if (exampleElement && details.examples) {
+                                exampleElement.value = details.examples;
+                            }
+                        }
+                    });
+
+                    // Populate Python skills data - FIXED
+                    Object.entries(data.pythonSkills || {}).forEach(([skillName, details]) => {
+                        const skillIndex = pythonSkills.findIndex(s => s.title === skillName);
+                        if (skillIndex !== -1) {
+                            const ratingElement = document.querySelector(`[data-skill-id="python_${skillIndex}"]`);
+                            const exampleElement = document.querySelector(`[data-skill="python_${skillIndex}"]`);
                             if (ratingElement && details.rating) {
                                 ratingElement.dataset.rating = details.rating;
                                 const stars = ratingElement.querySelectorAll('.star');
@@ -907,28 +959,54 @@
                         }
                     });
 
-                    // Add additional projects if needed
+                    // Add additional projects if needed - FIXED
                     const existingProjects = data.projects?.length || 0;
                     for (let i = 1; i < existingProjects; i++) {
                         addProject();
                     }
 
-                    // Populate project data
+                    // Populate project data - FIXED
                     setTimeout(() => {
                         (data.projects || []).forEach((project, index) => {
                             const projectForm = document.querySelectorAll('.project-form')[index];
                             if (projectForm) {
-                                const inputs = projectForm.querySelectorAll('.form-input');
+                                const inputs = projectForm.querySelectorAll('input, textarea');
                                 const values = [
-                                    project.title, project.duration, project.role,
-                                    project.problem, project.outcome, project.links,
-                                    project.techStack, project.datasetSize, project.challenge
+                                    project.title || '', 
+                                    project.problemSolved || '', 
+                                    project.datasetScope || '',
+                                    project.techStack || '', 
+                                    project.contributions || '', 
+                                    project.biggestChallenge || '',
+                                    project.solutionProcess || '', 
+                                    project.quantifiableOutcomes || ''
                                 ];
                                 inputs.forEach((input, i) => {
-                                    if (values[i]) input.value = values[i];
+                                    if (values[i] && input) input.value = values[i];
                                 });
                             }
                         });
+
+                        // Populate interview concerns
+                        const concernsTextarea = document.querySelector('.section-5 textarea');
+                        if (concernsTextarea && data.interviewConcerns) {
+                            concernsTextarea.value = data.interviewConcerns;
+                        }
+
+                        // Populate Python challenges
+                        if (data.pythonChallenges) {
+                            const pythonChallenges = document.querySelectorAll('.section-2 .code-input, .section-2 .example-input');
+                            if (pythonChallenges[0] && data.pythonChallenges.challenge1) {
+                                pythonChallenges[0].value = data.pythonChallenges.challenge1;
+                            }
+                            if (pythonChallenges[1] && data.pythonChallenges.challenge2) {
+                                pythonChallenges[1].value = data.pythonChallenges.challenge2;
+                            }
+                            if (pythonChallenges[2] && data.pythonChallenges.challenge3) {
+                                pythonChallenges[2].value = data.pythonChallenges.challenge3;
+                            }
+                        }
+
                         updateProgress();
                     }, 100);
 
