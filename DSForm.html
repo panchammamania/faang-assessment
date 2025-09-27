@@ -1,0 +1,950 @@
+                <div id="projectsContainer">
+                    <div class="project-form">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAANG Data Science Readiness Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            border-left: 4px solid #3498db;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .section-1 {
+            background: #e3f2fd;
+            border-left-color: #2196f3;
+        }
+        
+        .section-2 {
+            background: #e8f5e8;
+            border-left-color: #4caf50;
+        }
+        
+        .section-3 {
+            background: #EDE8D0;
+            border-left-color: #D4AF37;
+        }
+        
+        .section-4 {
+            background: #f3e5f5;
+            border-left-color: #9c27b0;
+        }
+        
+        .section-5 {
+            background: #f5f5f5;
+            border-left-color: #607d8b;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .skill-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .skill-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .skill-description {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        .rating-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .rating-label {
+            font-weight: 500;
+            min-width: 60px;
+        }
+        
+        .rating-stars {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .star {
+            font-size: 1.5em;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .star.active,
+        .star:hover {
+            color: #f39c12;
+        }
+        
+        .example-input {
+            width: 100%;
+            min-height: 80px;
+            padding: 10px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 0.9em;
+            transition: border-color 0.3s;
+        }
+        
+        .example-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .code-input {
+            font-family: 'Courier New', monospace;
+            background: #2c3e50;
+            color: #ecf0f1;
+            border: none;
+            min-height: 60px;
+        }
+        
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            transform: scale(1.2);
+        }
+        
+        .project-form {
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            margin-bottom: 30px;
+        }
+        
+        .project-field {
+            margin-bottom: 25px;
+        }
+        
+        .project-field label {
+            display: block;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+        
+        .project-field input,
+        .project-field textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 0.9em;
+            font-family: inherit;
+            transition: border-color 0.3s;
+            resize: vertical;
+        }
+        
+        .project-field input:focus,
+        .project-field textarea:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        
+        .project-field textarea {
+            min-height: 80px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: start;
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: #2c3e50;
+            padding-top: 8px;
+        }
+        
+        .form-input {
+            padding: 8px 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 0.9em;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .export-section {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .export-btn {
+            background: white;
+            color: #27ae60;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+        
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .progress-bar {
+            background: #ecf0f1;
+            height: 8px;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .add-project-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background 0.3s;
+        }
+        
+        .add-project-btn:hover {
+            background: #2980b9;
+        }
+        
+        @media (max-width: 768px) {
+            .rating-container {
+                flex-direction: column;
+                align-items: start;
+                gap: 10px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+            
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 FAANG Data Science Readiness</h1>
+            <p>Comprehensive self-assessment for top-tier data science roles</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Section 1: Overall Readiness -->
+            <div class="section section-1">
+                <h2 class="section-title">1. Overall Readiness for FAANG Data Science Roles</h2>
+                <p style="margin-bottom: 20px; color: #666;">Rate each skill area from 1-5 and provide concrete examples of your experience.</p>
+                
+                <div id="skillsContainer">
+                    <!-- Skills will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Section 2: Python Basics -->
+            <div class="section section-2">
+                <h2 class="section-title">2. Python Basics for Data Science</h2>
+                <p style="margin-bottom: 20px; color: #666;">Self-test your Python fundamentals with ratings and code examples.</p>
+                
+                <div id="pythonContainer">
+                    <!-- Python skills will be populated by JavaScript -->
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-title">Quick Python Challenges</div>
+                    <div style="margin-bottom: 15px;">
+                        <label class="form-label">1. One-liner to get top 3 most common words in a list:</label>
+                        <textarea class="example-input code-input" placeholder="from collections import Counter; ..."></textarea>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label class="form-label">2. Pandas code: rolling 7-day average of value per user_id:</label>
+                        <textarea class="example-input code-input" placeholder="df.groupby('user_id')..."></textarea>
+                    </div>
+                    <div>
+                        <label class="form-label">3. List comprehension vs map()/for loop difference (1 line):</label>
+                        <textarea class="example-input" placeholder="List comprehensions are more readable and can include conditional logic..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3: Projects -->
+            <div class="section section-3">
+                <h2 class="section-title">3. Projects & Work Samples</h2>
+                <p style="margin-bottom: 20px; color: #666;">Document your key projects with details about impact and technical approach.</p>
+                
+                <div id="projectsContainer">
+                    <div class="project-form">
+                        <h3 style="margin-bottom: 25px; color: #2c3e50; border-bottom: 2px solid #ff9800; padding-bottom: 10px;">Project 1</h3>
+                        
+                        <div class="project-field">
+                            <label>Project Title:</label>
+                            <input type="text" placeholder="e.g., Customer Churn Prediction Model">
+                        </div>
+                        
+                        <div class="project-field">
+                            <label>What problem did you solve?</label>
+                            <textarea rows="3" placeholder="Describe the business problem, why it mattered, and what made it challenging. Be specific about the pain points."></textarea>
+                        </div>
+                        
+                        <div class="project-field">
+                            <label>Dataset & Scope:</label>
+                            <input type="text" placeholder="e.g., 2M customer records, 85 features, 3 years of data, 50GB">
+                        </div>
+                        
+                        <div class="project-field">
+                            <label>Tech Stack & Tools:</label>
+                            <input type="text" placeholder="e.g., Python, Scikit-learn, XGBoost, AWS SageMaker, Docker, Apache Airflow">
+                        </div>
+                        
+                        <div class="project-field">
+                            <label>Your specific contributions:</label>
+                            <textarea rows="3" placeholder="What did YOU personally build/implement? Focus on your individual work and decisions."></textarea>
+                        </div>
+                        
+                        <div class="project-field">
+                            <label>What was the biggest technical/business challenge?</label>
+                            <textarea rows="2" placeholder="e.g., Severe class imbalance, data quality issues, real-time inference requirements, stakeholder alignment"></textarea>
+                        </div>
+                        
+                        <div class="project-field">
+                            <label>How did you solve it? (Step-by-step)</label>
+                            <textarea rows="4" placeholder="Walk through your problem-solving process: 1) How you diagnosed the issue, 2) What alternatives you considered, 3) Why you chose your approach, 4) How you implemented it, 5) How you validated it worked."></textarea>
+                        </div>
+                        
+                        <div class="project-field">
+                            <label>Quantifiable outcomes & metrics:</label>
+                            <textarea rows="3" placeholder="Be specific: e.g., Reduced churn by 23% (from 15% to 11.5%), saved $2.3M annually, improved precision from 65% to 89%, reduced inference latency from 200ms to 45ms"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="add-project-btn" onclick="addProject()">+ Add Another Project</button>
+            </div>
+            
+            <!-- Section 4: Tools Checklist -->
+            <div class="section section-4">
+                <h2 class="section-title">4. Tools & Libraries Checklist</h2>
+                <p style="margin-bottom: 20px; color: #666;">Check off the tools and technologies you're familiar with.</p>
+                
+                <div class="checkbox-grid" id="toolsContainer">
+                    <!-- Tools will be populated by JavaScript -->
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <label class="form-label">Cloud Platform Details:</label>
+                    <input type="text" class="form-input" placeholder="Specify AWS/GCP/Azure services you've used" style="width: 100%; margin-top: 5px;">
+                </div>
+            </div>
+            
+            <!-- Section 5: Short Answer -->
+            <div class="section section-5">
+                <h2 class="section-title">5. Interview Readiness</h2>
+                <div class="skill-item">
+                    <label class="form-label" style="display: block; margin-bottom: 10px;">What part of data science interviews makes you most nervous?</label>
+                    <textarea class="example-input" rows="4" placeholder="Be honest about your concerns - this helps identify areas to focus on..."></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <div class="export-section">
+            <h2 style="color: white; margin-bottom: 20px;">Ready to Export Your Assessment?</h2>
+            <button class="export-btn" onclick="exportData()">📄 Export as Text</button>
+            <button class="export-btn" onclick="exportJSON()">💾 Download JSON</button>
+            <button class="export-btn" onclick="shareData()">📧 Generate Share Link</button>
+        </div>
+    </div>
+
+    <script>
+        // Skills data
+        const skills = [
+            {
+                title: "Statistics & Probability",
+                description: "hypothesis testing, p-values, confidence intervals, A/B testing"
+            },
+            {
+                title: "Machine Learning (theory)",
+                description: "supervised/unsupervised models, bias/variance, regularization, evaluation metrics"
+            },
+            {
+                title: "Applied ML / Modeling",
+                description: "building, tuning, validating production-ready models"
+            },
+            {
+                title: "Programming / Software Engineering (Python)",
+                description: "code quality, testing, performance, OOP, packaging"
+            },
+            {
+                title: "SQL & Data Manipulation",
+                description: "joins, window functions, aggregations, query optimization"
+            },
+            {
+                title: "Data Engineering / Pipelines",
+                description: "ETL, data modeling, scheduling, streaming/batch familiarity"
+            },
+            {
+                title: "Big Data tools",
+                description: "Spark, Hadoop, Hive, BigQuery, Redshift (list which you've used)"
+            },
+            {
+                title: "Product sense & business impact",
+                description: "model outputs → product decisions, KPIs, stakeholder communication"
+            },
+            {
+                title: "Experiment design & A/B testing",
+                description: "metric selection, power analysis, guardrails"
+            },
+            {
+                title: "Model deployment & monitoring",
+                description: "serving, CI/CD, drift monitoring"
+            },
+            {
+                title: "Communication & storytelling",
+                description: "explaining results to non-technical stakeholders"
+            },
+            {
+                title: "System design / Scalability",
+                description: "designing ML systems that scale, latency/cost tradeoffs"
+            },
+            {
+                title: "Interview readiness",
+                description: "coding + ML interviews, case studies, system design"
+            }
+        ];
+
+        const pythonSkills = [
+            {
+                title: "Python syntax & data structures",
+                description: "lists, dicts, sets, tuples, list comprehensions"
+            },
+            {
+                title: "Functions & modules",
+                description: "reusable functions, importing"
+            },
+            {
+                title: "OOP basics",
+                description: "classes, methods, inheritance"
+            },
+            {
+                title: "Exception handling & debugging",
+                description: "try/except, logging, debugging tools"
+            },
+            {
+                title: "Pandas",
+                description: "groupby, merge, apply, reshaping"
+            },
+            {
+                title: "NumPy",
+                description: "vectorized ops, broadcasting"
+            },
+            {
+                title: "Visualization",
+                description: "matplotlib / seaborn / plotly"
+            },
+            {
+                title: "Version control & code review",
+                description: "git basics, PRs"
+            },
+            {
+                title: "Writing tests",
+                description: "unit tests for data/code"
+            },
+            {
+                title: "Performance & optimization",
+                description: "profiling, vectorization, memory usage"
+            }
+        ];
+
+        const tools = [
+            "Python", "Pandas", "NumPy", "Scikit-learn", "TensorFlow / Keras", "PyTorch", 
+            "SQL (any)", "Spark", "Airflow / Prefect", "Docker / Kubernetes", 
+            "BigQuery / Redshift / Snowflake", "MLFlow / BentoML / Seldon", 
+            "Experimentation platforms (Optimizely, internal)", "Git / GitHub", 
+            "Jupyter / Colab", "Tableau / PowerBI", "R", "MongoDB", "Redis", "Kafka"
+        ];
+
+        let projectCount = 1;
+
+        // Initialize the form
+        function initializeForm() {
+            // Populate skills
+            const skillsContainer = document.getElementById('skillsContainer');
+            skills.forEach((skill, index) => {
+                const skillElement = createSkillElement(skill, index, 'skill');
+                skillsContainer.appendChild(skillElement);
+            });
+
+            // Populate Python skills
+            const pythonContainer = document.getElementById('pythonContainer');
+            pythonSkills.forEach((skill, index) => {
+                const skillElement = createSkillElement(skill, index, 'python');
+                pythonContainer.appendChild(skillElement);
+            });
+
+            // Populate tools
+            const toolsContainer = document.getElementById('toolsContainer');
+            tools.forEach((tool, index) => {
+                const toolElement = document.createElement('div');
+                toolElement.className = 'checkbox-item';
+                toolElement.innerHTML = `
+                    <input type="checkbox" id="tool_${index}" value="${tool}">
+                    <label for="tool_${index}">${tool}</label>
+                `;
+                toolsContainer.appendChild(toolElement);
+            });
+
+            // Set up progress tracking
+            updateProgress();
+            document.addEventListener('change', updateProgress);
+            document.addEventListener('input', updateProgress);
+        }
+
+        function createSkillElement(skill, index, type) {
+            const div = document.createElement('div');
+            div.className = 'skill-item';
+            div.innerHTML = `
+                <div class="skill-title">${skill.title}</div>
+                <div class="skill-description">${skill.description}</div>
+                <div class="rating-container">
+                    <span class="rating-label">Rating:</span>
+                    <div class="rating-stars" data-rating="0">
+                        ${[1,2,3,4,5].map(num => `<span class="star" data-value="${num}">★</span>`).join('')}
+                    </div>
+                    <span class="rating-display">0/5</span>
+                </div>
+                <textarea class="example-input" placeholder="Example(s): Provide 1-2 concrete examples (project names, links, short descriptions)..." data-skill="${type}_${index}"></textarea>
+            `;
+
+            // Add star rating functionality
+            const stars = div.querySelectorAll('.star');
+            const ratingDisplay = div.querySelector('.rating-display');
+            const ratingContainer = div.querySelector('.rating-stars');
+
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const rating = parseInt(star.dataset.value);
+                    ratingContainer.dataset.rating = rating;
+                    ratingDisplay.textContent = `${rating}/5`;
+                    updateStars(stars, rating);
+                    updateProgress();
+                });
+
+                star.addEventListener('mouseover', () => {
+                    const hoverRating = parseInt(star.dataset.value);
+                    updateStars(stars, hoverRating);
+                });
+            });
+
+            div.addEventListener('mouseleave', () => {
+                const currentRating = parseInt(ratingContainer.dataset.rating);
+                updateStars(stars, currentRating);
+            });
+
+            return div;
+        }
+
+        function updateStars(stars, rating) {
+            stars.forEach((star, index) => {
+                star.classList.toggle('active', index < rating);
+            });
+        }
+
+        function addProject() {
+            projectCount++;
+            const projectsContainer = document.getElementById('projectsContainer');
+            const projectDiv = document.createElement('div');
+            projectDiv.className = 'project-form';
+            projectDiv.innerHTML = `
+                <h3 style="margin-bottom: 25px; color: #2c3e50; border-bottom: 2px solid #D4AF37; padding-bottom: 10px;">Project ${projectCount}</h3>
+                
+                <div class="project-field">
+                    <label>Project Title:</label>
+                    <input type="text" placeholder="e.g., Customer Churn Prediction Model">
+                </div>
+                
+                <div class="project-field">
+                    <label>What problem did you solve?</label>
+                    <textarea rows="3" placeholder="Describe the business problem, why it mattered, and what made it challenging. Be specific about the pain points."></textarea>
+                </div>
+                
+                <div class="project-field">
+                    <label>Dataset & Scope:</label>
+                    <input type="text" placeholder="e.g., 2M customer records, 85 features, 3 years of data, 50GB">
+                </div>
+                
+                <div class="project-field">
+                    <label>Tech Stack & Tools:</label>
+                    <input type="text" placeholder="e.g., Python, Scikit-learn, XGBoost, AWS SageMaker, Docker, Apache Airflow">
+                </div>
+                
+                <div class="project-field">
+                    <label>Your specific contributions:</label>
+                    <textarea rows="3" placeholder="What did YOU personally build/implement? Focus on your individual work and decisions."></textarea>
+                </div>
+                
+                <div class="project-field">
+                    <label>What was the biggest technical/business challenge?</label>
+                    <textarea rows="2" placeholder="e.g., Severe class imbalance, data quality issues, real-time inference requirements, stakeholder alignment"></textarea>
+                </div>
+                
+                <div class="project-field">
+                    <label>How did you solve it? (Step-by-step)</label>
+                    <textarea rows="4" placeholder="Walk through your problem-solving process: 1) How you diagnosed the issue, 2) What alternatives you considered, 3) Why you chose your approach, 4) How you implemented it, 5) How you validated it worked."></textarea>
+                </div>
+                
+                <div class="project-field">
+                    <label>Quantifiable outcomes & metrics:</label>
+                    <textarea rows="3" placeholder="Be specific: e.g., Reduced churn by 23% (from 15% to 11.5%), saved $2.3M annually, improved precision from 65% to 89%, reduced inference latency from 200ms to 45ms"></textarea>
+                </div>
+                
+                <button style="background: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; float: right; margin-top: 15px;" onclick="this.parentElement.remove(); updateProgress();">Remove Project</button>
+            `;
+            projectsContainer.appendChild(projectDiv);
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const allInputs = document.querySelectorAll('input, textarea, [data-rating]');
+            let filled = 0;
+            
+            allInputs.forEach(input => {
+                if (input.type === 'checkbox') {
+                    if (input.checked) filled++;
+                } else if (input.dataset && input.dataset.rating) {
+                    if (parseInt(input.dataset.rating) > 0) filled++;
+                } else if (input.value && input.value.trim() !== '') {
+                    filled++;
+                }
+            });
+            
+            const progress = Math.min(100, (filled / allInputs.length) * 100);
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        function collectFormData() {
+            const data = {
+                timestamp: new Date().toISOString(),
+                skills: {},
+                pythonSkills: {},
+                projects: [],
+                tools: [],
+                interviewConcerns: '',
+                pythonChallenges: {}
+            };
+
+            // Collect skills ratings and examples
+            skills.forEach((skill, index) => {
+                const ratingElement = document.querySelector(`[data-rating]`);
+                const exampleElement = document.querySelector(`[data-skill="skill_${index}"]`);
+                if (ratingElement && exampleElement) {
+                    data.skills[skill.title] = {
+                        rating: parseInt(ratingElement.dataset.rating) || 0,
+                        examples: exampleElement.value
+                    };
+                }
+            });
+
+            // Collect Python skills
+            pythonSkills.forEach((skill, index) => {
+                const exampleElement = document.querySelector(`[data-skill="python_${index}"]`);
+                if (exampleElement) {
+                    data.pythonSkills[skill.title] = {
+                        examples: exampleElement.value
+                    };
+                }
+            });
+
+            // Collect projects
+            const projectForms = document.querySelectorAll('.project-form');
+            projectForms.forEach(form => {
+                const inputs = form.querySelectorAll('input, textarea');
+                if (inputs.length > 0) {
+                    const project = {
+                        title: inputs[0]?.value || '',
+                        problemSolved: inputs[1]?.value || '',
+                        datasetScope: inputs[2]?.value || '',
+                        techStack: inputs[3]?.value || '',
+                        contributions: inputs[4]?.value || '',
+                        biggestChallenge: inputs[5]?.value || '',
+                        solutionProcess: inputs[6]?.value || '',
+                        quantifiableOutcomes: inputs[7]?.value || ''
+                    };
+                    data.projects.push(project);
+                }
+            });
+
+            // Collect tools
+            const checkedTools = document.querySelectorAll('#toolsContainer input[type="checkbox"]:checked');
+            checkedTools.forEach(tool => {
+                data.tools.push(tool.value);
+            });
+
+            // Collect interview concerns
+            const concernsTextarea = document.querySelector('.section:last-of-type textarea');
+            if (concernsTextarea) {
+                data.interviewConcerns = concernsTextarea.value;
+            }
+
+            return data;
+        }
+
+        function exportData() {
+            const data = collectFormData();
+            let output = `FAANG Data Science Readiness Assessment\n`;
+            output += `Generated: ${new Date().toLocaleDateString()}\n\n`;
+            
+            output += `=== SKILLS ASSESSMENT ===\n`;
+            Object.entries(data.skills).forEach(([skill, details]) => {
+                output += `${skill}: ${details.rating}/5\n`;
+                if (details.examples) output += `Examples: ${details.examples}\n`;
+                output += `\n`;
+            });
+
+            output += `\n=== PROJECTS ===\n`;
+            data.projects.forEach((project, index) => {
+                output += `Project ${index + 1}:\n`;
+                Object.entries(project).forEach(([key, value]) => {
+                    if (value) output += `${key}: ${value}\n`;
+                });
+                output += `\n`;
+            });
+
+            output += `\n=== TOOLS & TECHNOLOGIES ===\n`;
+            output += data.tools.join(', ');
+
+            output += `\n\n=== INTERVIEW CONCERNS ===\n`;
+            output += data.interviewConcerns;
+
+            // Download as text file
+            const blob = new Blob([output], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `faang-ds-assessment-${Date.now()}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportJSON() {
+            const data = collectFormData();
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `faang-ds-assessment-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function shareData() {
+            const data = collectFormData();
+            const encodedData = btoa(JSON.stringify(data));
+            const shareUrl = `${window.location.origin}${window.location.pathname}?data=${encodedData}`;
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    alert('Share link copied to clipboard!');
+                });
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = shareUrl;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Share link copied to clipboard!');
+            }
+        }
+
+        // Load shared data if present in URL
+        function loadSharedData() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const sharedData = urlParams.get('data');
+            if (sharedData) {
+                try {
+                    const data = JSON.parse(atob(sharedData));
+                    
+                    // Populate skills data
+                    Object.entries(data.skills || {}).forEach(([skillName, details]) => {
+                        const skillIndex = skills.findIndex(s => s.title === skillName);
+                        if (skillIndex !== -1) {
+                            const ratingElement = document.querySelector(`[data-skill="skill_${skillIndex}"]`).parentElement.querySelector('[data-rating]');
+                            const exampleElement = document.querySelector(`[data-skill="skill_${skillIndex}"]`);
+                            if (ratingElement && details.rating) {
+                                ratingElement.dataset.rating = details.rating;
+                                const stars = ratingElement.querySelectorAll('.star');
+                                const display = ratingElement.parentElement.querySelector('.rating-display');
+                                updateStars(stars, details.rating);
+                                display.textContent = `${details.rating}/5`;
+                            }
+                            if (exampleElement && details.examples) {
+                                exampleElement.value = details.examples;
+                            }
+                        }
+                    });
+
+                    // Populate tools
+                    (data.tools || []).forEach(toolName => {
+                        const toolCheckbox = document.querySelector(`input[value="${toolName}"]`);
+                        if (toolCheckbox) {
+                            toolCheckbox.checked = true;
+                        }
+                    });
+
+                    // Add additional projects if needed
+                    const existingProjects = data.projects?.length || 0;
+                    for (let i = 1; i < existingProjects; i++) {
+                        addProject();
+                    }
+
+                    // Populate project data
+                    setTimeout(() => {
+                        (data.projects || []).forEach((project, index) => {
+                            const projectForm = document.querySelectorAll('.project-form')[index];
+                            if (projectForm) {
+                                const inputs = projectForm.querySelectorAll('.form-input');
+                                const values = [
+                                    project.title, project.duration, project.role,
+                                    project.problem, project.outcome, project.links,
+                                    project.techStack, project.datasetSize, project.challenge
+                                ];
+                                inputs.forEach((input, i) => {
+                                    if (values[i]) input.value = values[i];
+                                });
+                            }
+                        });
+                        updateProgress();
+                    }, 100);
+
+                    alert('Assessment data loaded successfully!');
+                } catch (e) {
+                    console.error('Error loading shared data:', e);
+                    alert('Error loading shared data. The link may be corrupted.');
+                }
+            }
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeForm();
+            loadSharedData();
+        });
+    </script>
+</body>
+</html>
